@@ -114,7 +114,7 @@ chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper #just to be sure
 /opt/zookeeper/bin/zkServer.sh start
 ```
 
-9.Verify the Zookeeper Cluster and Ensemble
+9. Verify the Zookeeper Cluster and Ensemble
   
 In Zookeeper ensemble out of three servers, one will be in leader mode and other two will be in follower mode. You can check the status by running the following commands.
 
