@@ -23,11 +23,8 @@ Step 1 - Verifying prerequisites
 3. Check Java configuration
 
 `update-alternatives --display java
-
 update-alternatives --display javac
-
-`java –version`
-
+java –version`
 
 ***
 Step 2 - Install Zookeeper
