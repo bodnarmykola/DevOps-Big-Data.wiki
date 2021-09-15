@@ -121,3 +121,35 @@ In Zookeeper ensemble out of three servers, one will be in leader mode and other
 ```
 /opt/zookeeper/bin/zkServer.sh status
 ```
+
+***
+## Step 3 - Install Kafka
+
+1. Creating a User for Kafka
+
+Because Kafka can handle requests over a network, your first step is to create a dedicated user for the service. This minimizes damage to your Ubuntu machine in the event that someone compromises the Kafka server. We will create a dedicated kafka user in this step.
+
+```
+sudo adduser --disabled-password kafka
+```
+
+Next, add the kafka user to the sudo group with the adduser command. You need these privileges to install Kafka’s dependencies:
+
+```
+sudo adduser kafka sudo
+
+```
+
+Log into the account using su:
+
+```
+su -l kafka
+```
+
+2. Downloading and Extracting the Kafka Binaries
+
+```
+curl https://downloads.apache.org/kafka/2.6.2/kafka_2.13-2.6.2.tgz -P /opt
+tar -xf /opt/kafka_2.13-2.6.2.tgz -C /opt
+ln -s /opt/kafka_2.13-2.6.2 /opt/kafka
+```
