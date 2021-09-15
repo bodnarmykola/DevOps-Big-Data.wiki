@@ -22,9 +22,9 @@ Step 1 - Verifying prerequisites
 
 3. Check Java configuration
 
-`update-alternatives --display java`
+`update-alternatives --display java
 
-`update-alternatives --display javac`
+update-alternatives --display javac
 
 `java –version`
 
