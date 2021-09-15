@@ -153,3 +153,30 @@ curl https://downloads.apache.org/kafka/2.6.2/kafka_2.13-2.6.2.tgz -P /opt
 tar -xf /opt/kafka_2.13-2.6.2.tgz -C /opt
 ln -s /opt/kafka_2.13-2.6.2 /opt/kafka
 ```
+
+3. Launching Kafka as a service on startup. For this, we will create a unit file in /etc/systemd/system directory
+
+```
+sudo touch /etc/systemd/system/kafka.service
+```
+
+```
+[Unit]
+Description=Apache Kafka
+Requires=network.target
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=/opt/kafka/config/kafka
+ExecStart=/opt/kafka/bin/kafka-server-start.sh /opt/kafka/config/server.properties
+ExecStop=/opt/kafka/bin/kafka-server-stop.sh
+Restart=on-failure
+User=kafka
+Group=kafka
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
+```
+
