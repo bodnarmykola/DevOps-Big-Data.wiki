@@ -12,7 +12,7 @@
 * SSH access
 
 ***
-Step 1 - Verifying prerequisites
+## Step 1 - Verifying prerequisites
 
 1. On all instances you need to setup hosts files with FQDN names to resolve local DNS names on each node (as explained [here](https://github.com/DigitalOcean-User-Projects/Articles-and-Tutorials/blob/master/set_hostname_fqdn_on_ubuntu_centos.md#setting-the-fully-qualified-domain-name-fqdn)) and also remove this line 127.0.1.1<---->"node name"
 
@@ -31,7 +31,7 @@ java –version
 ```
 
 ***
-Step 2 - Install Zookeeper
+## Step 2 - Install Zookeeper
 
 ZooKeeper is a centralized service for maintaining configuration information, naming, providing distributed synchronization, and providing group services. Kafka uses Zookeeper for maintaining heart beats of its nodes, maintain configuration, and most importantly to elect leaders.
 
