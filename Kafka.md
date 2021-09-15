@@ -22,9 +22,9 @@ Step 1 - Verifying prerequisites
 
 3. Check Java configuration
 
-`update-alternatives --display java
-update-alternatives --display javac
-java –version`
+`update-alternatives --display java`
+`update-alternatives --display javac`
+`java –version`
 
 
 ***
@@ -34,9 +34,9 @@ ZooKeeper is a centralized service for maintaining configuration information, na
 
 1. Download and unpack Zookeeper package
 
-`wget https://downloads.apache.org/zookeeper/stable/apache-zookeeper-3.6.3-bin.tar.gz -P /opt
-tar -xf /opt/apache-zookeeper-3.6.3-bin.tar.gz -C /opt
-ln -s /opt/apache-zookeeper-3.6.3-bin /opt/zookeeper`
+`wget https://downloads.apache.org/zookeeper/stable/apache-zookeeper-3.6.3-bin.tar.gz -P /opt`
+`tar -xf /opt/apache-zookeeper-3.6.3-bin.tar.gz -C /opt`
+`ln -s /opt/apache-zookeeper-3.6.3-bin /opt/zookeeper`
 
 2. Create the new Zookeeper user and group using the command
 
@@ -44,8 +44,8 @@ ln -s /opt/apache-zookeeper-3.6.3-bin /opt/zookeeper`
 
 3. Create zookeeper directory under /var/lib for storing the state associated with the ZooKeeper server and another zookeeper directory under /var/log for Zookeeper logs. Both of the directory ownership need to be changed as zookeeper
 
-`mkdir /var/{lib,log}/zookeeper
-chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper`
+`mkdir /var/{lib,log}/zookeeper`
+`chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper`
 
 4. Create the server id for the ensemble. Each Zookeeper server should have a unique number in the myid file within the ensemble and should have a value between 1 and 255.
 
@@ -53,29 +53,29 @@ chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper`
 
 5. Go to the conf folder under the Zookeeper home directory (location of the Zookeeper directory after Archive has been unzipped/extracted). By default, a sample conf file with name zoo_sample.cfg will be present in conf directory. You need to make a copy of it with name zoo.cfg as shown below, and edit new zoo.cfg as described across all three Ubuntu machines.
 
-`cd /opt/zookeeper/conf
-cp zoo_sample.cfg zoo.cfg`
+`cd /opt/zookeeper/conf`
+`cp zoo_sample.cfg zoo.cfg`
 
 and change zoo.cfg like below
 
-`tickTime=2000
-initLimit=10
-syncLimit=5
-dataDir=/var/lib/zookeeper
-clientPort=2181
-autopurge.snapRetainCount=3
-autopurge.purgeInterval=1
-server.<id>=<node1 ip or dns name>:2888:3888
-server.<id>=<node2 ip or dns name>:2888:3888
-server.<id>=<node3 ip or dns name>:2888:3888`
+`tickTime=2000`
+`initLimit=10`
+`syncLimit=5`
+`dataDir=/var/lib/zookeeper`
+`clientPort=2181`
+`autopurge.snapRetainCount=3`
+`autopurge.purgeInterval=1`
+`server.<id>=<node1 ip or dns name>:2888:3888`
+`server.<id>=<node2 ip or dns name>:2888:3888`
+`server.<id>=<node3 ip or dns name>:2888:3888`
 
 6. Setup logging in log4.properties.
 
 `vi /opt/zookeeper/conf/log4j.properties`
 
-`zookeeper.log.dir=/var/log/zookeeper
-zookeeper.tracelog.dir=/var/log/zookeeper
-log4j.rootLogger=INFO, CONSOLE, ROLLINGFILE`
+`zookeeper.log.dir=/var/log/zookeeper`
+`zookeeper.tracelog.dir=/var/log/zookeeper`
+`log4j.rootLogger=INFO, CONSOLE, ROLLINGFILE`
 
 7. Add following environment variables to the environment file.
 
@@ -86,8 +86,8 @@ SERVER_JVMFLAGS="-Xms256m -Xmx256m -XX:+UseG1GC -XX:+PrintGCDetails -XX:+PrintGC
 
 8. Start zookeeper in all three nodes one by one, using the following command:
 
-`chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper #just to be sure
-/opt/zookeeper/bin/zkServer.sh start`
+`chown -R zookeeper:zookeeper /var/{lib,log}/zookeeper #just to be sure`
+`/opt/zookeeper/bin/zkServer.sh start`
 
 9.Verify the Zookeeper Cluster and Ensemble
   
