@@ -15,11 +15,15 @@
 Step 1 - Verifying prerequisites
 1. On all instances you need to setup hosts files with FQDN names to resolve local DNS names on each node (as explained [here](https://github.com/DigitalOcean-User-Projects/Articles-and-Tutorials/blob/master/set_hostname_fqdn_on_ubuntu_centos.md#setting-the-fully-qualified-domain-name-fqdn)) and also remove this line 127.0.1.1<---->"node name"
 2. Disable firewall
+
 `sudo service ufw stop && sudo ufw disable`
+
 3. Check Java configuration
+
 `update-alternatives --display java
 update-alternatives --display javac
 java –version`
+
 
 ***
 Step 2 - Install Zookeeper
