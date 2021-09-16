@@ -4,7 +4,7 @@
 
 ## Prerequisites
 
-* Three node (4 Gb per node recommended)
+* Three nodes (4 Gb per node recommended)
 * Disk space (min 30GB per node)
 * Ubuntu 20.04
 * Kafka 2.6.2
@@ -31,7 +31,7 @@ java –version
 ```
 
 ***
-## Step 2 - Install Zookeeper
+## Step 2 - Installing Zookeeper
 
 ZooKeeper is a centralized service for maintaining configuration information, naming, providing distributed synchronization, and providing group services. Kafka uses Zookeeper for maintaining heart beats of its nodes, maintain configuration, and most importantly to elect leaders.
 
@@ -123,7 +123,7 @@ In Zookeeper ensemble out of three servers, one will be in leader mode and other
 ```
 
 ***
-## Step 3 - Install Kafka
+## Step 3 - Installing and configuring Kafka
 
 1. Creating a User for Kafka
 
@@ -154,7 +154,66 @@ tar -xf /opt/kafka_2.13-2.6.2.tgz -C /opt
 ln -s /opt/kafka_2.13-2.6.2 /opt/kafka
 ```
 
-3. Launching Kafka as a service on startup. For this, we will create a unit file in /etc/systemd/system directory
+3. Setup Kafka memory setting in environment file
+
+```
+sudo touch /opt/kafka/config/kafka
+```
+
+```
+KAFKA_HEAP_OPTS="-Xms512m -Xmx512m"
+```
+
+4. Create server.properties file for Kafka
+
+```
+#create a copy of existing propertie file
+mv /opt/kafka/config/server.properties /opt/kafka/config/server.properties.orig
+```
+
+```
+#broker.id must be a unic number
+broker.id=1
+num.network.threads=3
+num.io.threads=8
+socket.send.buffer.bytes=102400
+socket.receive.buffer.bytes=102400
+socket.request.max.bytes=104857600
+log.dirs=/var/lib/kafka
+num.partitions=1
+num.recovery.threads.per.data.dir=1
+offsets.topic.replication.factor=1
+transaction.state.log.replication.factor=1
+transaction.state.log.min.isr=1
+log.retention.hours=168
+log.segment.bytes=1073741824
+log.retention.check.interval.ms=300000
+#zookeeper.connect need to provide ip address of all three zookeeper server
+zookeeper.connect=<ip address>:2181,<ip address>:2181,<ip address>:2181/kafka
+#ip address of server where installed kafka
+listeners=PLAINTEXT://<ip address>:9092
+zookeeper.connection.timeout.ms=6000
+group.initial.rebalance.delay.ms=0
+delete.topic.enable = true
+```
+
+5. Add following environment to the environment file.
+
+```
+sudo vim /etc/environment
+```
+
+```
+LOG_DIR="/var/log/kafka"
+```
+
+6. Ensure Permission of Directories
+
+```
+chown -R kafka:kafka /var/{lib,log}/kafka
+```
+
+7. Launching Kafka as a service on startup. For this, we will create a unit file in /etc/systemd/system directory
 
 ```
 sudo touch /etc/systemd/system/kafka.service
@@ -179,4 +238,54 @@ SuccessExitStatus=143
 [Install]
 WantedBy=multi-user.target
 ```
+
+```
+sudo systemctl daemon-reload
+sudo systemctl enable kafka
+```
+
+8. Starting Kafka services on each instance
+
+```
+systemctl start kafka
+systemctl status kafka
+```
+
+***
+## Step 4 - Testing Kafka installation
+
+In this step, you will test your Kafka installation. Specifically, you will publish and consume messages to make sure the Kafka server is behaving correctly.
+
+Publishing messages in Kafka requires:
+
+    A producer, who enables the publication of records and data to topics.
+    A consumer, who reads messages and data from topics.
+
+1. Create topics
+
+```
+/opt/kafka/bin/kafka-topics.sh --create --zookeeper 192.168.56.3:2181,192.168.56.4:2181,192.168.56.5:2181/kafka --replication-factor 3 --partitions 3 --topic test
+```
+
+2. Describe topics
+
+```
+/opt/kafka/bin/kafka-topics.sh --describe --zookeeper 192.168.56.3:2181,192.168.56.4:2181,192.168.56.5:2181/kafka --topic test
+```
+
+3. Publishing messages on test topic on one Kafka instance
+
+```
+/opt/kafka/bin/kafka-console-producer.sh --broker-list 192.168.56.3:9092,192.168.56.4:9092,192.168.56.5:9092 --topic test
+````
+
+4. Create a subscriber on test topic and listen from the beginning of the topic on another Kafka instance
+
+```
+/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server 192.168.56.3:9092,192.168.56.4:9092,192.168.56.5:9092 --topic test --from-beginning
+```
+
+***
+
+## Step 5 - Installing KafkaT (Optional)
 
